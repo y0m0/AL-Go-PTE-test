@@ -1,6 +1,6 @@
 namespace y0m0.ALGo.PTE;
 
-codeunit 50100 "PTET My Codeunit"
+codeunit 50500 "PTET My Codeunit"
 {
     // Rebased onto upstream main (E2E rerun 2)
     procedure TestBool(): Boolean

@@ -1,6 +1,6 @@
 namespace y0m0.ALGo.PTE;
 
-permissionset 50100 "PTET FULL"
+permissionset 50500 "PTET FULL"
 {
     Assignable = true;
     Caption = 'PTET Full', Locked = true;
