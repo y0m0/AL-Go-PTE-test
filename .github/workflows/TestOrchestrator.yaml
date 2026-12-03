@@ -13,6 +13,9 @@ on:
           - IncrementVersionNumber
           - NextMajor
           - PublishToEnvironment
+          - Troubleshooting
+          - DeployReferenceDocumentation
+          - UpdateGitHubGoSystemFiles
       versionNumber:
         description: (IncrementVersionNumber) New version number, passed on
         required: false
@@ -84,3 +87,41 @@ jobs:
       caller: ${{ github.workflow }}
       environmentName: ${{ inputs.environmentName }}
       appVersion: ${{ inputs.appVersion }}
+
+  Troubleshooting:
+    if: inputs.workflow == 'Troubleshooting'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/Troubleshooting.yaml
+    secrets: inherit
+    with:
+      caller: ${{ github.workflow }}
+      displayNameOfSecrets: true
+
+  DeployReferenceDocumentation:
+    if: inputs.workflow == 'DeployReferenceDocumentation'
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+      pages: write
+    uses: ./.github/workflows/DeployReferenceDocumentation.yaml
+    secrets: inherit
+    with:
+      caller: ${{ github.workflow }}
+
+  # Only updates develop. The workflow specific conditional settings for Update AL-Go System Files
+  # (createPullRequest: false, messageSuffix: [skip ci]) must apply when called
+  UpdateGitHubGoSystemFiles:
+    if: inputs.workflow == 'UpdateGitHubGoSystemFiles'
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/UpdateGitHubGoSystemFiles.yaml
+    secrets: inherit
+    with:
+      caller: ${{ github.workflow }}
+      includeBranches: develop
+      directCommit: ${{ inputs.directCommit }}
